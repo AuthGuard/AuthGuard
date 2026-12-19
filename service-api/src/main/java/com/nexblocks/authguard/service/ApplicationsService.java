@@ -8,7 +8,7 @@ import java.util.Optional;
 import io.smallrye.mutiny.Uni;
 
 public interface ApplicationsService extends IdempotentCrudService<AppBO> {
-    Uni<Optional<AppBO>> getByExternalId(long externalId, String domain);
+    Uni<Optional<AppBO>> getByExternalId(String externalId, String domain);
     Uni<AppBO> activate(long id, String domain);
     Uni<AppBO> deactivate(long id, String domain);
     Uni<List<AppBO>> getByAccountId(long accountId, String domain, Long cursor);

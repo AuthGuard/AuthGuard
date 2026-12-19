@@ -80,9 +80,9 @@ public class ClientsHandler implements VertxApiHandler {
     }
 
     private void getByExternalId(final RoutingContext context) {
-        long clientId = parseIdParam(context);
+        String externalId = context.pathParam("id");
 
-        clientsService.getById(clientId, Domain.fromContext(context))
+        clientsService.getByExternalId(externalId, Domain.fromContext(context))
                 .map(opt -> opt.map(restMapper::toDTO)
                         .orElseThrow(() -> new ServiceNotFoundException(ErrorCode.APP_DOES_NOT_EXIST, "Client does not exist")))
                 .subscribe().withSubscriber(new VertxJsonSubscriber<>(context));

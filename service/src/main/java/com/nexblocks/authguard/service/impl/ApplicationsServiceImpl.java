@@ -94,8 +94,8 @@ public class ApplicationsServiceImpl implements ApplicationsService {
     }
 
     @Override
-    public Uni<Optional<AppBO>> getByExternalId(final long externalId, String domain) {
-        return applicationsRepository.getById(externalId)
+    public Uni<Optional<AppBO>> getByExternalId(final String externalId, String domain) {
+        return applicationsRepository.getByExternalId(externalId)
                 .map(optional -> optional
                         .filter(app -> Objects.equals(app.getDomain(), domain))
                         .map(serviceMapper::toBO));

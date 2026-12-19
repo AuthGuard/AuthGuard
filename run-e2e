@@ -1,0 +1,71 @@
+#!/bin/bash
+
+# E2E Tests Runner Script
+# This script runs the AuthGuard end-to-end tests against a running instance
+# (e.g. the test distribution started by ./run-distribution)
+
+set -e
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+E2E_DIR="$SCRIPT_DIR/e2e"
+
+# Default values
+BUILD=true
+
+# Parse command line arguments
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        --no-build)
+            BUILD=false
+            shift
+            ;;
+        -h|--help)
+            echo "Usage: $0 [--no-build]"
+            echo "  --no-build    Skip building the e2e module before running"
+            exit 0
+            ;;
+        *)
+            echo "Unknown option: $1"
+            echo "Usage: $0 [--no-build]"
+            echo "  --no-build    Skip building the e2e module before running"
+            exit 1
+            ;;
+    esac
+done
+
+echo "======================================"
+echo "AuthGuard E2E Tests Runner"
+echo "======================================"
+echo ""
+
+# Build if requested
+if [ "$BUILD" = true ]; then
+    echo "Building e2e module..."
+    mvn -f "$E2E_DIR/pom.xml" package -DskipTests
+
+    if [ $? -ne 0 ]; then
+        echo "Build failed!"
+        exit 1
+    fi
+
+    echo ""
+    echo "Build successful!"
+    echo ""
+fi
+
+# Make sure the runner exists
+E2E_RUNNER="$E2E_DIR/target/appassembler/bin/e2e"
+if [ ! -f "$E2E_RUNNER" ]; then
+    echo "E2E runner not found: $E2E_RUNNER"
+    echo "Run '$0 --build' first to build the e2e module"
+    exit 1
+fi
+
+echo "Running E2E tests..."
+echo "======================================"
+echo ""
+
+# Run the tests from the e2e directory so that relative paths
+# (e.g. logs/tests.log in logback.xml) resolve inside e2e/
+cd "$E2E_DIR"
+sh target/appassembler/bin/e2e

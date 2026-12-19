@@ -1,4 +1,5 @@
 *.log
+e2e/logs/
 
 *.idea
 *iml

@@ -139,10 +139,10 @@ public class AuthHandler implements VertxApiHandler {
 
     private void getExchangeAttempts(final RoutingContext context) {
         try {
-            Long entityId = context.queryParam("entityId") != null ?
-                    Long.valueOf(context.queryParam("entityId").get(0)) : null;
-            Instant fromTimestamp = parseOffsetDateTime(context.queryParam("fromTimestamp").get(0));
-            String fromExchange = context.queryParam("fromExchange").get(0);
+            String entityIdParam = context.queryParams().get("entityId");
+            Long entityId = entityIdParam != null ? Long.valueOf(entityIdParam) : null;
+            Instant fromTimestamp = parseOffsetDateTime(context.queryParams().get("fromTimestamp"));
+            String fromExchange = context.queryParams().get("fromExchange");
 
             if (entityId == null) {
                 context.response().setStatusCode(400).end(Json.encode(
