@@ -20,7 +20,7 @@ class ClientScenarios {
     @ScenarioDefinition
     Scenario clientsManagement() {
         return new Scenario.Builder()
-                .name("General clients management")
+                .name("GeneralClientsManagement")
                 .flow(new ScenarioFlow.Builder()
                         .instance(this)
                         .step(method(this::createClient))

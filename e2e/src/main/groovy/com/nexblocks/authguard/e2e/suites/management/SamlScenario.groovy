@@ -19,7 +19,7 @@ class SamlScenario {
     @ScenarioDefinition
     Scenario samlBasicLoginScenario() {
         return new Scenario.Builder()
-                .name("SAML basic login scenario")
+                .name("SamlBasicLogin")
                 .flow(new ScenarioFlow.Builder()
                         .instance(this)
                         .step(method(this::createSsoClient))

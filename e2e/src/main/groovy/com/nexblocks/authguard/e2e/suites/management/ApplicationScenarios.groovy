@@ -25,7 +25,7 @@ class ApplicationScenarios {
     @ScenarioDefinition
     Scenario applicationsManagement() {
         return new Scenario.Builder()
-                .name("General applications management")
+                .name("GeneralApplicationsManagement")
                 .flow(new ScenarioFlow.Builder()
                         .instance(this)
                         .step(method(this::createApp))
@@ -43,7 +43,7 @@ class ApplicationScenarios {
     @ScenarioDefinition
     Scenario applicationsExtended() {
         return new Scenario.Builder()
-                .name("Extended applications management")
+                .name("ExtendedApplicationsManagement")
                 .flow(new ScenarioFlow.Builder()
                         .instance(this)
                         .step(method(this::createAppWithExternalId))

@@ -18,7 +18,7 @@ class ActionTokenScenarios {
     @ScenarioDefinition
     Scenario accessToken() {
         return new Scenario.Builder()
-                .name("Action token scenario")
+                .name("ActionToken")
                 .flow(new ScenarioFlow.Builder()
                         .instance(this)
                         .step(method(this::createActionToken))

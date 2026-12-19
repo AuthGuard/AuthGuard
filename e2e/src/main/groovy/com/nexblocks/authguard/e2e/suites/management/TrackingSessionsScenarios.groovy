@@ -21,7 +21,7 @@ class TrackingSessionsScenarios {
     @ScenarioDefinition
     Scenario trackingSessions() {
         return new Scenario.Builder()
-                .name("Tracking sessions scenario")
+                .name("TrackingSessions")
                 .flow(new ScenarioFlow.Builder()
                         .instance(this)
                         .step(method(this::authenticate))

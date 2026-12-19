@@ -20,7 +20,7 @@ class PermissionsScenarios {
     @ScenarioDefinition
     Scenario permissionsScenario() {
         return new Scenario.Builder()
-                .name("Permissions scenario")
+                .name("Permissions")
                 .description("Permissions management scenario")
                 .flow(new ScenarioFlow.Builder()
                         .instance(this)

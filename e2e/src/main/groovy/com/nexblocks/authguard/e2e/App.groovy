@@ -1,13 +1,15 @@
 
 package com.nexblocks.authguard.e2e
 
-import org.scenario.runners.DefaultTestsRunner
+import com.nexblocks.authguard.e2e.runner.TestsRunner
 
 class App {
 
     static void main(String[] args) {
-        DefaultTestsRunner.main(
-                "com.nexblocks.authguard.e2e.suites.management"
-        )
+        TestsRunner.main([
+            'com.nexblocks.authguard.e2e.suites.common',
+            'com.nexblocks.authguard.e2e.suites.management',
+            *args
+        ] as String[])
     }
 }

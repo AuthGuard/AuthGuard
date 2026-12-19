@@ -20,7 +20,7 @@ class RolesScenarios {
     @ScenarioDefinition
     Scenario rolesScenario() {
         return new Scenario.Builder()
-                .name("Roles scenario")
+                .name("Roles")
                 .description("Roles management scenario")
                 .flow(new ScenarioFlow.Builder()
                         .instance(this)

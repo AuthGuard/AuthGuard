@@ -15,7 +15,7 @@ class VerificationScenarios {
     @ScenarioDefinition
     Scenario accountManagement() {
         return new Scenario.Builder()
-                .name("Email verification")
+                .name("EmailVerification")
                 .flow(new ScenarioFlow.Builder()
                         .instance(this)
                         .step(method(this::verifyEmail))

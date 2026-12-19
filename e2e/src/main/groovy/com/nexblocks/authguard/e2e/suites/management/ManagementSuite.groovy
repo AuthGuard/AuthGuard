@@ -14,7 +14,7 @@ class ManagementSuite {
     @SuiteDefinition
     Suite suite() {
         return new Suite.Builder()
-                .name("Management suite")
+                .name("Management")
                 .addToContext(ContextKeys.domain, "e2e")
                 .addToContext(ContextKeys.baseUrl, TestsConfig.baseUrl())
                 .addToContext(ContextKeys.key, TestsConfig.key())

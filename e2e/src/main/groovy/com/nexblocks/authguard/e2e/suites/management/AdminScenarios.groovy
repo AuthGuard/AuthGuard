@@ -16,7 +16,7 @@ class AdminScenarios {
     @ScenarioDefinition
     Scenario adminEndpoints() {
         return new Scenario.Builder()
-                .name("Admin endpoints")
+                .name("AdminEndpoints")
                 .flow(new ScenarioFlow.Builder()
                         .instance(this)
                         .step(method(this::getConfig))

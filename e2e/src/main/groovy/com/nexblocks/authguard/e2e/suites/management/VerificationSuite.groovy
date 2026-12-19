@@ -17,7 +17,7 @@ class VerificationSuite {
 //    @SuiteDefinition
     Suite verificationSuite() {
         return new Suite.Builder()
-                .name("Verification suite")
+                .name("Verification")
                 .addToContext(ContextKeys.baseUrl, TestsConfig.baseUrl())
                 .addToContext(ContextKeys.key, TestsConfig.key())
                 .addToContext(ContextKeys.idempotentKey, UUID.randomUUID().toString())

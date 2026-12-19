@@ -19,7 +19,7 @@ class SessionScenarios {
     @ScenarioDefinition
     Scenario session() {
         return new Scenario.Builder()
-                .name("Session scenario")
+                .name("Session")
                 .flow(new ScenarioFlow.Builder()
                         .instance(this)
                         .step(method(this::authenticate))

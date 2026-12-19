@@ -19,7 +19,7 @@ class AccessTokenScenarios {
     @ScenarioDefinition
     Scenario accessToken() {
         return new Scenario.Builder()
-                .name("Access token scenario")
+                .name("AccessToken")
                 .flow(new ScenarioFlow.Builder()
                         .instance(this)
                         .step(method(this::authenticate))

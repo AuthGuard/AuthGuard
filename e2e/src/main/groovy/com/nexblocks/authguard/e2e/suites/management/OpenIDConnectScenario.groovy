@@ -21,7 +21,7 @@ class OpenIDConnectScenario {
     @ScenarioDefinition
     Scenario openIdConnectAuthCodeFlow() {
         return new Scenario.Builder()
-                .name("OpenID Connect auth code flow")
+                .name("OpenIdConnectAuthCodeFlow")
                 .flow(new ScenarioFlow.Builder()
                         .instance(this)
 

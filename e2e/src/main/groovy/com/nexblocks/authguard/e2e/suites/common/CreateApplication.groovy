@@ -20,7 +20,7 @@ class CreateApplication {
     @ScenarioDefinition
     Scenario scenario() {
         return new Scenario.Builder()
-                .name("Create application")
+                .name("CreateApplication")
                 .flow(new ScenarioFlow.Builder()
                         .instance(this)
                         .step((this::createApplication).method)

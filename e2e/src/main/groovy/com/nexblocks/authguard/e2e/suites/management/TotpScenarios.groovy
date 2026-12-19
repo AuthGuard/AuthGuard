@@ -28,7 +28,7 @@ class TotpScenarios {
     @ScenarioDefinition
     Scenario otpScenarios() {
         return new Scenario.Builder()
-                .name("Authenticate users with time-based one-time passwords")
+                .name("AuthenticateUsersWithTimeBasedOneTimePasswords")
                 .flow(new ScenarioFlow.Builder()
                         .instance(this)
                         .step(method(this::generateTotpKey))

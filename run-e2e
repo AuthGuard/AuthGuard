@@ -11,6 +11,14 @@ E2E_DIR="$SCRIPT_DIR/e2e"
 
 # Default values
 BUILD=true
+TEST_ARGS=()
+
+print_usage() {
+    echo "Usage: $0 [--no-build] [-t class[,class...]]..."
+    echo "  --no-build        Skip building the e2e module before running"
+    echo "  -t, --tests       Comma-separated list of scenario classes to run"
+    echo "                    (simple names or fully qualified). Can be repeated."
+}
 
 # Parse command line arguments
 while [[ $# -gt 0 ]]; do
@@ -19,15 +27,26 @@ while [[ $# -gt 0 ]]; do
             BUILD=false
             shift
             ;;
+        -t|--tests)
+            if [[ $# -lt 2 ]]; then
+                echo "$1 requires a value"
+                print_usage
+                exit 1
+            fi
+            TEST_ARGS+=("$1" "$2")
+            shift 2
+            ;;
+        --tests=*|-t=*)
+            TEST_ARGS+=("$1")
+            shift
+            ;;
         -h|--help)
-            echo "Usage: $0 [--no-build]"
-            echo "  --no-build    Skip building the e2e module before running"
+            print_usage
             exit 0
             ;;
         *)
             echo "Unknown option: $1"
-            echo "Usage: $0 [--no-build]"
-            echo "  --no-build    Skip building the e2e module before running"
+            print_usage
             exit 1
             ;;
     esac
@@ -68,4 +87,4 @@ echo ""
 # Run the tests from the e2e directory so that relative paths
 # (e.g. logs/tests.log in logback.xml) resolve inside e2e/
 cd "$E2E_DIR"
-sh target/appassembler/bin/e2e
+sh target/appassembler/bin/e2e "${TEST_ARGS[@]}"

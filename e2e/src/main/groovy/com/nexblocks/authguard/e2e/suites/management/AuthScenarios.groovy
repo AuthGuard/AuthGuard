@@ -20,7 +20,7 @@ class AuthScenarios {
     @ScenarioDefinition
     Scenario authentication() {
         return new Scenario.Builder()
-                .name("Authentication and logout")
+                .name("AuthenticationAndLogout")
                 .flow(new ScenarioFlow.Builder()
                         .instance(this)
                         .step(method(this::authenticateWithWrongPassword))

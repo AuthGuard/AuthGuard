@@ -20,7 +20,7 @@ class AccountLookupScenarios {
     @ScenarioDefinition
     Scenario accountLookups() {
         return new Scenario.Builder()
-                .name("Account lookups and related entities")
+                .name("AccountLookupsAndRelatedEntities")
                 .flow(new ScenarioFlow.Builder()
                         .instance(this)
                         .step(method(this::createAccount))

@@ -23,7 +23,7 @@ class AccountScenarios {
     @ScenarioDefinition
     Scenario duplicateCreationScenarios() {
         return new Scenario.Builder()
-                .name("Create account and credentials with duplicate values")
+                .name("CreateAccountAndCredentialsWithDuplicateValues")
                 .flow(new ScenarioFlow.Builder()
                         .instance(this)
                         // account
@@ -37,7 +37,7 @@ class AccountScenarios {
     @ScenarioDefinition
     Scenario accountManagement() {
         return new Scenario.Builder()
-                .name("General account management")
+                .name("GeneralAccountManagement")
                 .flow(new ScenarioFlow.Builder()
                         .instance(this)
                         .step(method(this::createAccount))

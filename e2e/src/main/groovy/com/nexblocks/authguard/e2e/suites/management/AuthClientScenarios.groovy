@@ -21,7 +21,7 @@ class AuthClientScenarios {
     @ScenarioDefinition
     Scenario authEndpointsScenario() {
         return new Scenario.Builder()
-                .name("Auth client endpoints")
+                .name("AuthClientEndpoints")
                 .flow(new ScenarioFlow.Builder()
                         .instance(this)
                         .step(method(this::createAuthClient))

@@ -21,7 +21,7 @@ class CredentialsScenarios {
     @ScenarioDefinition
     Scenario password() {
         return new Scenario.Builder()
-                .name("Credentials scenarios")
+                .name("Credentials")
                 .flow(new ScenarioFlow.Builder()
                         .instance(this)
                         .step(method(this::createAccount))

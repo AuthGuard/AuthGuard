@@ -19,7 +19,7 @@ class OtpScenarios {
     @ScenarioDefinition
     Scenario otpScenarios() {
         return new Scenario.Builder()
-                .name("Authenticate users with one-time passwords")
+                .name("AuthenticateUsersWithOneTimePasswords")
                 .flow(new ScenarioFlow.Builder()
                         .instance(this)
                         .step(method(this::generateOtp))

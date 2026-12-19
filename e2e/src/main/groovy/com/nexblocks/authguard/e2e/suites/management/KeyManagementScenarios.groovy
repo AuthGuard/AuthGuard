@@ -16,7 +16,7 @@ class KeyManagementScenarios {
     @ScenarioDefinition
     Scenario regularKeyManagement() {
         return new Scenario.Builder()
-                .name("Key management")
+                .name("KeyManagement")
                 .flow(new ScenarioFlow.Builder()
                         .instance(this)
                         .step(method(this::generateAesKey))
@@ -37,7 +37,7 @@ class KeyManagementScenarios {
     @ScenarioDefinition
     Scenario passcodeScenario() {
         return new Scenario.Builder()
-                .name("Key management with passcode protection")
+                .name("KeyManagementWithPasscodeProtection")
                 .flow(new ScenarioFlow.Builder()
                         .instance(this)
                         .step(method(this::generateAndPersistWithPasscode))
