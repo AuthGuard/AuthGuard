@@ -40,6 +40,7 @@
         <module>crypto</module>
         <module>extensions</module>
         <module>test-distribution</module>
+        <module>e2e</module>
     </modules>
 
     <properties>

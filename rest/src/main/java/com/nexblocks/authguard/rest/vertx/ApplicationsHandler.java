@@ -88,7 +88,7 @@ public class ApplicationsHandler implements VertxApiHandler {
     }
 
     private void getByExternalId(RoutingContext context) {
-        long id = parseIdOrFail(context);
+        String id = context.pathParam("id");
         applicationsService.getByExternalId(id, Domain.fromContext(context))
                 .flatMap(AsyncUtils::uniFromAppOptional)
                 .map(restMapper::toDTO)

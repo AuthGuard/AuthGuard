@@ -489,7 +489,9 @@ public class OAuthSsoPagesHandler implements VertxApiHandler {
             clientSecret = decoded[1];
         }
 
-        String decodedSecret = URLDecoder.decode(clientSecret, StandardCharsets.UTF_8);
+        String decodedSecret = clientSecret != null
+                ? URLDecoder.decode(clientSecret, StandardCharsets.UTF_8)
+                : null;
         return Either.right(new String[] { clientId, decodedSecret });
     }
 
